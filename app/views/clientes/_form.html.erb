@@ -1,0 +1,23 @@
+<%= form_with(model: cliente) do |form| %>
+  <%= render "shared/erros", objeto: cliente %>
+
+  <div class="campo">
+    <%= form.label :nome %>
+    <%= form.text_field :nome, required: true, autofocus: true %>
+  </div>
+
+  <div class="campo">
+    <%= form.label :telefone %>
+    <%= form.telephone_field :telefone %>
+  </div>
+
+  <div class="campo">
+    <%= form.label :email %>
+    <%= form.email_field :email %>
+  </div>
+
+  <div class="acoes-formulario">
+    <%= form.submit "Salvar", class: "botao" %>
+    <%= link_to "Cancelar", clientes_path, class: "botao secundario" %>
+  </div>
+<% end %>

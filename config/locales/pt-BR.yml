@@ -1,0 +1,46 @@
+pt-BR:
+  activerecord:
+    models:
+      cliente: Cliente
+      filme: Filme
+      locacao: Locação
+    attributes:
+      cliente:
+        nome: Nome
+        telefone: Telefone
+        email: E-mail
+      filme:
+        titulo: Título
+        genero: Gênero
+        ano: Ano
+      locacao:
+        cliente: Cliente
+        filme: Filme
+        data_retirada: Data de retirada
+        data_devolucao: Data de devolução
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      blank: não pode ficar em branco
+      taken: já está em uso
+      not_a_number: não é um número
+      not_an_integer: deve ser um número inteiro
+      greater_than_or_equal_to: deve ser maior ou igual a %{count}
+      less_than_or_equal_to: deve ser menor ou igual a %{count}
+      restrict_dependent_destroy:
+        has_many: não pode ser removido porque possui registros dependentes
+  helpers:
+    submit:
+      create: Salvar
+      update: Atualizar
+  time:
+    formats:
+      curto: "%d/%m/%Y %H:%M"
+      default: "%d/%m/%Y %H:%M"
+  date:
+    formats:
+      default: "%d/%m/%Y"
+  activemodel:
+    errors:
+      messages:
+        blank: não pode ficar em branco

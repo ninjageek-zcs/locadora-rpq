@@ -1,0 +1,36 @@
+<% content_for :title, "Locações em aberto" %>
+
+<div class="cabecalho-pagina">
+  <h1>Locações em aberto</h1>
+  <%= link_to "Nova locação", new_locacao_path, class: "botao" %>
+</div>
+
+<% if @locacoes.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Cliente</th>
+        <th>Filme</th>
+        <th>Retirada</th>
+        <th>Ação</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @locacoes.each do |locacao| %>
+        <tr>
+          <td><%= locacao.cliente.nome %></td>
+          <td><%= locacao.filme.titulo %></td>
+          <td><%= l(locacao.data_retirada, format: :curto) %></td>
+          <td>
+            <%= button_to "Devolver",
+                          devolver_locacao_path(locacao),
+                          method: :patch,
+                          class: "botao pequeno" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p class="vazio">Nenhuma locação em aberto no momento.</p>
+<% end %>

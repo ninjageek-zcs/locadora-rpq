@@ -1,0 +1,24 @@
+<%= form_with(model: filme) do |form| %>
+  <%= render "shared/erros", objeto: filme %>
+
+  <div class="campo">
+    <%= form.label :titulo %>
+    <%= form.text_field :titulo, required: true, autofocus: true %>
+  </div>
+
+  <div class="campo">
+    <%= form.label :genero %>
+    <%= form.text_field :genero %>
+  </div>
+
+  <div class="campo">
+    <%= form.label :ano %>
+    <%= form.number_field :ano, min: 1888, max: Date.current.year + 5, step: 1 %>
+    <p class="dica">Opcional. Informe o ano de lançamento.</p>
+  </div>
+
+  <div class="acoes-formulario">
+    <%= form.submit "Salvar", class: "botao" %>
+    <%= link_to "Cancelar", filmes_path, class: "botao secundario" %>
+  </div>
+<% end %>

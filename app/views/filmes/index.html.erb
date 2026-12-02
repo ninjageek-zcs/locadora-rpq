@@ -1,0 +1,44 @@
+<% content_for :title, "Filmes" %>
+
+<div class="cabecalho-pagina">
+  <h1>Filmes</h1>
+  <%= link_to "Novo filme", new_filme_path, class: "botao" %>
+</div>
+
+<% if @filmes.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Título</th>
+        <th>Gênero</th>
+        <th>Ano</th>
+        <th>Situação</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @filmes.each do |filme| %>
+        <tr>
+          <td><%= filme.titulo %></td>
+          <td><%= filme.genero.presence || "—" %></td>
+          <td><%= filme.ano.presence || "—" %></td>
+          <td>
+            <span class="badge <%= filme.disponivel? ? "disponivel" : "alugado" %>">
+              <%= filme.status %>
+            </span>
+          </td>
+          <td class="acoes">
+            <%= link_to "Editar", edit_filme_path(filme) %>
+            <%= button_to "Excluir",
+                          filme_path(filme),
+                          method: :delete,
+                          class: "botao-texto perigo",
+                          form: { data: { turbo_confirm: "Remover este filme?" } } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p class="vazio">Nenhum filme cadastrado ainda.</p>
+<% end %>

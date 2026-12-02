@@ -1,0 +1,38 @@
+<% content_for :title, "Clientes" %>
+
+<div class="cabecalho-pagina">
+  <h1>Clientes</h1>
+  <%= link_to "Novo cliente", new_cliente_path, class: "botao" %>
+</div>
+
+<% if @clientes.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Telefone</th>
+        <th>E-mail</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @clientes.each do |cliente| %>
+        <tr>
+          <td><%= cliente.nome %></td>
+          <td><%= cliente.telefone.presence || "—" %></td>
+          <td><%= cliente.email.presence || "—" %></td>
+          <td class="acoes">
+            <%= link_to "Editar", edit_cliente_path(cliente) %>
+            <%= button_to "Excluir",
+                          cliente_path(cliente),
+                          method: :delete,
+                          class: "botao-texto perigo",
+                          form: { data: { turbo_confirm: "Remover este cliente?" } } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p class="vazio">Nenhum cliente cadastrado ainda.</p>
+<% end %>

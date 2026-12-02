@@ -1,0 +1,10 @@
+<% if objeto.errors.any? %>
+  <div class="erros">
+    <h2><%= pluralize(objeto.errors.count, "erro") %> impediram o salvamento:</h2>
+    <ul>
+      <% objeto.errors.full_messages.each do |mensagem| %>
+        <li><%= mensagem %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

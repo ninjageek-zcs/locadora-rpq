@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <title><%= content_for(:title) || "Locadora" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Locadora">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header class="topo">
+      <div class="container topo-conteudo">
+        <%= link_to "Locadora", root_path, class: "logo" %>
+        <nav class="menu">
+          <%= link_to "Filmes", filmes_path %>
+          <%= link_to "Clientes", clientes_path %>
+          <%= link_to "Nova locação", new_locacao_path %>
+          <%= link_to "Locações em aberto", locacoes_path %>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <% if flash.any? %>
+        <div class="flash">
+          <% flash.each do |tipo, mensagem| %>
+            <p class="flash-mensagem flash-<%= tipo %>"><%= mensagem %></p>
+          <% end %>
+        </div>
+      <% end %>
+
+      <%= yield %>
+    </main>
+  </body>
+</html>

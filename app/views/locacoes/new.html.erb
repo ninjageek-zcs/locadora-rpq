@@ -1,0 +1,45 @@
+<% content_for :title, "Nova locação" %>
+
+<h1>Nova locação</h1>
+
+<% if @clientes.empty? || @filmes.empty? %>
+  <p class="aviso">
+    Para registrar uma locação é preciso ter pelo menos um cliente e um filme cadastrados.
+    <%= link_to "Cadastrar cliente", new_cliente_path %> ·
+    <%= link_to "Cadastrar filme", new_filme_path %>
+  </p>
+<% end %>
+
+<div class="formulario">
+  <%= form_with(model: @locacao) do |form| %>
+    <%= render "shared/erros", objeto: @locacao %>
+
+    <div class="campo">
+      <%= form.label :cliente_id, "Cliente" %>
+      <%= form.collection_select :cliente_id,
+                                 @clientes,
+                                 :id,
+                                 :nome,
+                                 { prompt: "Selecione um cliente" },
+                                 { required: true } %>
+    </div>
+
+    <div class="campo">
+      <%= form.label :filme_id, "Filme" %>
+      <%= form.collection_select :filme_id,
+                                 @filmes,
+                                 :id,
+                                 ->(filme) { "#{filme.titulo} — #{filme.disponivel? ? "Disponível" : "Alugado (indisponível)"}" },
+                                 { prompt: "Selecione um filme" },
+                                 { required: true } %>
+      <p class="dica">Filmes alugados aparecem como indisponíveis e não podem ser locados novamente até a devolução.</p>
+    </div>
+
+    <p class="dica">A data de retirada é registrada automaticamente no momento da locação.</p>
+
+    <div class="acoes-formulario">
+      <%= form.submit "Registrar locação", class: "botao" %>
+      <%= link_to "Cancelar", locacoes_path, class: "botao secundario" %>
+    </div>
+  <% end %>
+</div>
